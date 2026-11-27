@@ -32,6 +32,6 @@ public class EnemyChase : MonoBehaviour
         }
 
         if (distance <= catchDistance)
-            GameManager.Instance.GameOver();
+            GameManager.instance.GameOver();
     }
 }
