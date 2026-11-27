@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// Simple prototype enemy. Assign the Player transform in the Inspector.
 public class EnemyChase : MonoBehaviour
 {
     public Transform player;
@@ -10,7 +9,8 @@ public class EnemyChase : MonoBehaviour
 
     void Update()
     {
-        if (player == null || GameManager.instance == null) return;
+        if (player == null || GameManager.instance == null)
+            return;
 
         float distance = Vector3.Distance(transform.position, player.position);
 
@@ -19,19 +19,12 @@ public class EnemyChase : MonoBehaviour
             Vector3 direction = (player.position - transform.position).normalized;
             direction.y = 0f;
 
-            if (direction.sqrMagnitude > 0.001f)
-            {
-                transform.rotation = Quaternion.Slerp(
-                    transform.rotation,
-                    Quaternion.LookRotation(direction),
-                    5f * Time.deltaTime
-                );
-            }
-
             transform.position += direction * moveSpeed * Time.deltaTime;
         }
 
         if (distance <= catchDistance)
+        {
             GameManager.instance.GameOver();
+        }
     }
 }
