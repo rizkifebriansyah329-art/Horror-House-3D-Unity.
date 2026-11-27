@@ -10,7 +10,7 @@ public class EnemyChase : MonoBehaviour
 
     void Update()
     {
-        if (player == null || GameManager.Instance == null) return;
+        if (player == null || GameManager.instance == null) return;
 
         float distance = Vector3.Distance(transform.position, player.position);
 
